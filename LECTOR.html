@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ficha del Menor - Dulce Café</title>
+<title>Ficha del Menor - Sabores del sur</title>
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif}
   body{margin:0;background:#f8f4ef;color:#4b3621;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
@@ -18,17 +18,18 @@
   .alergia-box{background:#ffebeb;border:1.5px dashed #ff4d4d;color:#d63031;padding:12px;border-radius:8px;margin-top:15px;display:none}
   .alergia-box.activo{display:block}
   
-  /* Botones de acción rápida para iPhone */
+  /* Botones de acción rápida para iPhone / Celulares */
   .btn-action{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;margin-top:12px;border:none;border-radius:10px;color:white;font-weight:bold;font-size:16px;text-decoration:none;cursor:pointer}
   .btn-llamada{background-color:#2980b9}
   .btn-whatsapp{background-color:#2ecc71}
+  .btn-agradecer{background:linear-gradient(135deg,#6F4E37,#A67B5B)}
   .btn-action:hover{opacity:0.9}
 </style>
 </head><body>
 
 <div class="card">
   <div class="header">
-    <h2>☕ Dulce Café & Pastelería</h2>
+    <h2>☕ Cafetería & Pastelería Sabores del sur</h2>
     <p>Área de Juegos - Control de Ingreso</p>
   </div>
   <div class="content">
@@ -49,7 +50,7 @@
       <div class="value" id="lbl-hora">-</div>
     </div>
     <div class="info-group">
-      <div class="label font-weight-bold">Adulto Responsable</div>
+      <div class="label">Adulto Responsable</div>
       <div class="value" id="lbl-tutor">-</div>
     </div>
 
@@ -61,6 +62,7 @@
     <!-- Botones interactivos inteligentes -->
     <a href="#" class="btn-action btn-llamada" id="btn-call">📞 Llamar al Tutor</a>
     <a href="#" class="btn-action btn-whatsapp" id="btn-wa">💬 Enviar WhatsApp</a>
+    <a href="#" class="btn-action btn-agradecer" id="btn-thanks">👋 Confirmar Salida y Agradecer</a>
   </div>
 </div>
 
@@ -76,14 +78,14 @@
   const telefono = params.get('tel') || '';
   const hora = params.get('h') || '-';
 
-  // Inyectar datos en la pantalla
+  // Inyectar datos en la pantalla del lector
   document.getElementById('lbl-codigo').textContent = codigo;
   document.getElementById('lbl-nombre').textContent = nombre;
   document.getElementById('lbl-edad').textContent = edad + " años";
   document.getElementById('lbl-hora').textContent = hora;
   document.getElementById('lbl-tutor').textContent = tutor;
 
-  // Lógica de alergias
+  // Mostrar alerta visual si tiene alergias declaradas
   if(alergia.toLowerCase() !== 'ninguna' && alergia.trim() !== '') {
     const box = document.getElementById('alergia-box');
     box.classList.add('activo');
@@ -92,16 +94,40 @@
 
   // Configurar los botones de acción rápida telefónica
   if(telefono) {
-    // Configurar llamada clásica
+    // Configurar llamada clásica (abre el teclado numérico del teléfono listo para marcar)
     document.getElementById('btn-call').href = `tel:${telefono}`;
     
-    // Configurar mensaje de WhatsApp pre-escrito
-    const mensajeWA = encodeURIComponent(`Hola ${tutor}, te escribimos de Dulce Café & Pastelería respecto a tu hijo/a ${nombre} que está en nuestro salón de juegos.`);
+    // =========================================================================
+    // CONFIGURACIÓN DEL MENSAJE DE INGRESO (WHATSAPP):
+    // =========================================================================
+    const mensajeTexto = `Hola ${tutor}, te escribimos de Cafetería & Pastelería Sabores del sur respecto a tu hijo/a ${nombre} que está en nuestro salón de juegos.`;
+    const mensajeWA = encodeURIComponent(mensajeTexto);
     document.getElementById('btn-wa').href = `https://wa.me/${telefono}?text=${mensajeWA}`;
+
+    // =========================================================================
+    // CONFIGURACIÓN DEL MENSAJE DE SALIDA Y AGRADECIMIENTO:
+    // Aquí puedes editar el texto cariñoso de despedida y agradecimiento de salida.
+    // =========================================================================
+    const mensajeSalida = `¡Hola ${tutor}! 👋 Confirmamos la salida de ${nombre} de nuestro salón de juegos en Cafetería & Pastelería Sabores del sur. ☕🍰 Queremos agradecerte de todo corazón por visitarnos el día de hoy. Esperamos que hayas disfrutado de un lindo momento con nuestro café y pastelería, y que ${nombre} lo haya pasado increíble. ¡Los esperamos pronto de vuelta! ✨`;
+    const mensajeWASalida = encodeURIComponent(mensajeSalida);
+    document.getElementById('btn-thanks').href = `https://wa.me/${telefono}?text=${mensajeWASalida}`;
   } else {
-    // Ocultar botones si no hay teléfono
+    // Ocular botones en el celular si no se ingresó un teléfono de contacto
     document.getElementById('btn-call').style.display = 'none';
     document.getElementById('btn-wa').style.display = 'none';
+    document.getElementById('btn-thanks').style.display = 'none';
   }
 </script>
 </body></html>
+```
+eof
+
+### ¿Cómo cambiar el mensaje en el futuro?
+Si más adelante deseas cambiar la redacción del WhatsApp, solo tienes que buscar en el archivo **`lector.html`** la línea que dice:
+
+```javascript
+const mensajeTexto = `Hola ${tutor}, te escribimos de Cafetería & Pastelería Sabores del sur respecto a tu hijo/a ${nombre} que está en nuestro salón de juegos.`;
+```
+Puedes escribir lo que quieras dentro de las comillas invertidas (`` ` ``). Las etiquetas como `${tutor}` y `${nombre}` se reemplazarán automáticamente por los datos reales del cliente en cada escaneo.
+
+Sube este nuevo archivo `lector.html` a tu cuenta de GitHub Pages reemplazando el anterior y tendrás todo el ecosistema de **Sabores del sur** integrado con tu marca correcta.
