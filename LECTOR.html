@@ -119,15 +119,3 @@
   }
 </script>
 </body></html>
-```
-eof
-
-### ¿Cómo cambiar el mensaje en el futuro?
-Si más adelante deseas cambiar la redacción del WhatsApp, solo tienes que buscar en el archivo **`lector.html`** la línea que dice:
-
-```javascript
-const mensajeTexto = `Hola ${tutor}, te escribimos de Cafetería & Pastelería Sabores del sur respecto a tu hijo/a ${nombre} que está en nuestro salón de juegos.`;
-```
-Puedes escribir lo que quieras dentro de las comillas invertidas (`` ` ``). Las etiquetas como `${tutor}` y `${nombre}` se reemplazarán automáticamente por los datos reales del cliente en cada escaneo.
-
-Sube este nuevo archivo `lector.html` a tu cuenta de GitHub Pages reemplazando el anterior y tendrás todo el ecosistema de **Sabores del sur** integrado con tu marca correcta.
